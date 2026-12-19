@@ -113,3 +113,24 @@
 @keyframes shinaHeroDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:900px){.hero{min-height:590px}.hero-visual-new{height:500px}.hero-orbit-a{width:420px}.hero-orbit-b{width:400px}}
 @media(max-width:650px){.hero{grid-template-columns:1fr;gap:0}.hero-visual-new{height:420px;margin-top:8px}.shina-hero-art{width:100%;max-width:430px}.hero-orbit-a{width:350px;height:145px}.hero-orbit-b{width:340px;height:190px}.hero-float-top{top:35px;right:0}.hero-float-bottom{bottom:48px;left:0}.hero-caption{bottom:8px}}
+
+
+/* SHINA ORIGINAL HERO IMAGE — circular crop */
+.hero-visual-new .shina-hero-art{
+  width:min(430px,78%);
+  height:auto;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid #78e5f5;
+  box-shadow:0 0 0 10px #48c8ed14,0 0 0 20px #8c78ff0c,0 24px 80px #000b,0 0 55px #28c8ed55;
+  background:#0b1729;
+}
+@media(max-width:900px){
+  .hero-visual-new .shina-hero-art{width:min(380px,78%)}
+}
+@media(max-width:650px){
+  .hero-visual-new .shina-hero-art{width:min(300px,76%)}
+}
