@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shinaai.github.io/ShinaAI/sitemap.xml
