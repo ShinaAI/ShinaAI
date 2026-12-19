@@ -84,3 +84,16 @@
 @media(max-width:650px){
   .hero-visual .avatar-frame{width:min(300px,76%);border-radius:50%}
 }
+
+
+/* Self-contained app preview: no third-party image host required */
+.app-preview-placeholder{padding:10px;}
+.preview-phone{position:relative;min-height:390px;padding:27px 13px 15px;border:1px solid #456b91;border-radius:19px;background:linear-gradient(165deg,#101f35,#081322 72%);box-shadow:inset 0 0 0 1px #ffffff12;overflow:hidden;color:#eaf5ff;direction:rtl}
+.preview-notch{position:absolute;top:7px;left:calc(50% - 23px);width:46px;height:5px;border-radius:8px;background:#48617e}
+.preview-top{display:flex;align-items:center;gap:8px;padding-bottom:15px;border-bottom:1px solid #ffffff14}
+.preview-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#377eff,#19c7d5);font-weight:900}
+.preview-top span:nth-child(2){display:flex;flex-direction:column;gap:1px}.preview-top b{font-size:10px}.preview-top small{font-size:7px;color:#8da7c8}.preview-top i{margin-right:auto;font-size:7px;color:#55dfb1;font-style:normal}
+.preview-greeting{margin-top:24px;font-size:10px;line-height:2;color:#8fdff0}.preview-greeting b{color:#eef6ff;font-size:12px}
+.preview-message,.preview-reply{font-size:8px;line-height:2;padding:10px;border-radius:11px;margin-top:14px}.preview-message{background:#173655;color:#d8eaff;margin-left:20px}.preview-reply{background:#14263c;color:#b9cce4;margin-right:12px}
+.preview-input{position:absolute;bottom:13px;right:12px;left:12px;padding:10px;border:1px solid #345476;border-radius:10px;color:#819ab9;font-size:8px}.preview-input span{float:left;color:#69dff0}
+@media(max-width:650px){.preview-phone{min-height:355px}}
