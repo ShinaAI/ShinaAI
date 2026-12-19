@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="t d">
+<title id="t">Shina AI companion</title><desc id="d">A luminous futuristic AI companion with a friendly feminine face, neon cyan and violet light, and a holographic Shina sphere.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#173d72"/><stop offset=".62" stop-color="#091a35"/><stop offset="1" stop-color="#050b19"/></radialGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#a8dfff"/><stop offset=".28" stop-color="#5369d9"/><stop offset=".65" stop-color="#1b2b65"/><stop offset="1" stop-color="#080f2b"/></linearGradient>
+ <linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe4d8"/><stop offset=".55" stop-color="#eeb9b6"/><stop offset="1" stop-color="#a8759c"/></linearGradient>
+ <linearGradient id="suit" x2="1" y2="1"><stop stop-color="#163e70"/><stop offset=".45" stop-color="#101c42"/><stop offset="1" stop-color="#050a1d"/></linearGradient>
+ <linearGradient id="cyan"><stop stop-color="#2ff4ff"/><stop offset=".55" stop-color="#4e9dff"/><stop offset="1" stop-color="#bb69ff"/></linearGradient>
+ <radialGradient id="orb"><stop stop-color="#dfffff"/><stop offset=".2" stop-color="#66efff"/><stop offset=".58" stop-color="#258cff"/><stop offset="1" stop-color="#6b45e9"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="35"/></filter>
+ </defs>
+ <ellipse cx="450" cy="500" rx="390" ry="410" fill="url(#bg)"/>
+ <circle cx="455" cy="460" r="330" fill="#287dff" opacity=".12" filter="url(#soft)"/>
+ <g fill="none" stroke="url(#cyan)" opacity=".8" filter="url(#glow)"><ellipse cx="450" cy="520" rx="390" ry="130" transform="rotate(-24 450 520)" stroke-width="4"/><ellipse cx="450" cy="520" rx="340" ry="185" transform="rotate(32 450 520)" stroke-width="2"/></g>
+ <path d="M140 950Q130 690 285 600Q340 570 450 570Q585 570 650 620Q790 730 780 980Z" fill="url(#suit)" stroke="#4bb9ff" stroke-width="5"/>
+ <path d="M260 950Q280 700 450 670Q620 700 650 950" fill="none" stroke="#38dfff" stroke-width="8" opacity=".75" filter="url(#glow)"/>
+ <path d="M320 570L300 660Q450 760 600 660L580 570Z" fill="#17285a" stroke="#6b8fff" stroke-width="4"/>
+ <path d="M270 370Q245 125 440 100Q650 95 660 350L640 555Q600 650 450 660Q295 645 260 535Z" fill="url(#hair)" stroke="#7adfff" stroke-width="5"/>
+ <path d="M330 260Q340 170 460 165Q565 165 590 265L575 455Q560 565 450 585Q340 565 320 450Z" fill="url(#skin)"/>
+ <path d="M300 360Q285 155 450 125Q635 125 640 355Q590 285 550 250Q485 310 350 280Q330 330 300 360Z" fill="url(#hair)"/>
+ <path d="M300 340Q270 440 320 565Q270 535 250 450Q220 300 285 200Q315 130 390 100Q310 205 300 340Z" fill="#111d4a" stroke="#73dfff" stroke-width="4"/>
+ <path d="M600 330Q665 430 600 580Q675 540 690 420Q700 250 600 155Q570 120 520 110Q620 210 600 330Z" fill="#111d4a" stroke="#6c8cff" stroke-width="4"/>
+ <path d="M360 385Q400 360 425 390M475 390Q510 360 545 385" fill="none" stroke="#583f70" stroke-width="10" stroke-linecap="round"/>
+ <path d="M365 405Q395 425 425 405M475 405Q505 425 535 405" fill="none" stroke="#19284b" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="398" cy="408" rx="9" ry="7" fill="#18274a"/><ellipse cx="505" cy="408" rx="9" ry="7" fill="#18274a"/>
+ <path d="M452 410Q430 465 450 470" fill="none" stroke="#c17d83" stroke-width="6" stroke-linecap="round"/>
+ <path d="M410 510Q450 545 495 508Q455 570 410 510Z" fill="#a94d76"/><path d="M416 512Q452 526 489 511" fill="none" stroke="#fff0eb" stroke-width="7" stroke-linecap="round"/>
+ <path d="M335 315Q370 265 420 300M480 300Q530 265 560 315" fill="none" stroke="#a9dcff" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+ <path d="M260 285Q210 265 205 345Q205 430 275 445" fill="none" stroke="url(#cyan)" stroke-width="25" filter="url(#glow)"/>
+ <circle cx="235" cy="355" r="49" fill="#07142d" stroke="#4ce8ff" stroke-width="8"/><circle cx="235" cy="355" r="32" fill="#173f7b" stroke="#8a8cff" stroke-width="3"/><text x="235" y="371" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#71f6ff">S</text>
+ <path d="M250 670Q330 600 420 650Q510 700 540 770" fill="none" stroke="#5feaff" stroke-width="7" filter="url(#glow)"/>
+ <circle cx="575" cy="735" r="115" fill="#2b82ff" opacity=".24" filter="url(#soft)"/>
+ <circle cx="575" cy="735" r="78" fill="url(#orb)" stroke="#bafcff" stroke-width="5" filter="url(#glow)"/>
+ <ellipse cx="575" cy="735" rx="105" ry="31" fill="none" stroke="#a7faff" stroke-width="7" transform="rotate(-25 575 735)" filter="url(#glow)"/>
+ <text x="575" y="748" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="bold" fill="#fff">Shina</text>
+ <g fill="#b9faff" filter="url(#glow)"><circle cx="170" cy="190" r="7"/><circle cx="725" cy="300" r="5"/><circle cx="730" cy="610" r="8"/><circle cx="160" cy="720" r="5"/></g>
+</svg>
