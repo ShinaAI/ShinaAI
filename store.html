@@ -56,10 +56,10 @@
     <div class="voice-sale-divider"></div>
     <div class="voice-sale-label">واریز کارت‌به‌کارت</div>
     <div class="voice-sale-bank">
-      <div><small>شماره کارت مقصد</small><strong dir="ltr">6037&nbsp;9975&nbsp;9049&nbsp;0395</strong></div>
-      <button type="button" class="copy-card" id="copyVoiceCard">کپی شماره کارت</button>
+      <div><small>شماره کارت مقصد</small><strong>در انتظار تأیید شماره کارت</strong></div>
+      <span class="copy-card">تا تأیید نهایی نمایش داده نمی‌شود</span>
     </div>
-    <p class="voice-sale-warning">نام صاحب کارت در این صفحه درج نشده است؛ پیش از واریز، نام صاحب حساب را از پشتیبانی استعلام و با اطلاعات بانکی تطبیق بده.</p>
+    <p class="voice-sale-warning">شماره کارت اعلام‌شده در بررسی اولیه، با الگوریتم کنترل صحت متداول کارت‌های بانکی تطبیق نداشت. برای جلوگیری از واریز اشتباه، فعلاً آن را منتشر نکرده‌ایم. شماره صحیح و نام صاحب حساب باید پیش از دریافت وجه تأیید شوند.</p>
     <form id="voiceOrderForm" class="voice-order-form">
       <label for="voiceBuyerName">نام و نام خانوادگی</label>
       <input id="voiceBuyerName" name="name" autocomplete="name" maxlength="70" required placeholder="نام خریدار">
@@ -106,12 +106,6 @@
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
-const voiceCardNumber="6037997590490395";
-const copyVoiceCard=document.getElementById("copyVoiceCard");
-copyVoiceCard?.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(voiceCardNumber);copyVoiceCard.textContent="کپی شد";}
-  catch{copyVoiceCard.textContent="شماره: 6037997590490395";}
-});
 const voiceOrderForm=document.getElementById("voiceOrderForm");
 voiceOrderForm?.addEventListener("submit",(event)=>{
   event.preventDefault();
@@ -125,7 +119,7 @@ voiceOrderForm?.addEventListener("submit",(event)=>{
     "نام: "+name,
     "شماره موبایل: "+phone,
     "مبلغ: ۲۰۰٬۰۰۰ تومان",
-    "شماره کارت مقصد: 6037997590490395",
+    "شماره کارت مقصد: در انتظار اعلام و تأیید فروشنده",
     "لطفاً پس از بررسی رسید، وضعیت سفارش و لینک دریافت را اعلام کنید.",
     "تصویر رسید را به این گفتگو پیوست می‌کنم."
   ].join("\n");
