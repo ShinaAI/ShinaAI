@@ -60,9 +60,25 @@
       <span class="copy-card">تا تأیید نهایی نمایش داده نمی‌شود</span>
     </div>
     <p class="voice-sale-warning">شماره کارت اعلام‌شده در بررسی اولیه، با الگوریتم کنترل صحت متداول کارت‌های بانکی تطبیق نداشت. برای جلوگیری از واریز اشتباه، فعلاً آن را منتشر نکرده‌ایم. شماره صحیح و نام صاحب حساب باید پیش از دریافت وجه تأیید شوند.</p>
-    <div class="notice" role="status" aria-live="polite">
-      <h2>ثبت سفارش پیامکی</h2>
-      <p>سامانه ثبت سفارش و تأیید شماره موبایل با کد یک‌بارمصرف در حال اتصال به سرور شینا است. تا فعال‌شدن این اتصال، سفارش اینترنتی ثبت نمی‌شود.</p>
+    <form id="voiceOrderForm" class="voice-order-form" novalidate>
+      <label for="voiceBuyerName">نام و نام خانوادگی</label>
+      <input id="voiceBuyerName" name="name" autocomplete="name" maxlength="70" required placeholder="نام خریدار">
+      <label for="voiceBuyerPhone">شماره موبایل</label>
+      <input id="voiceBuyerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="مثلاً 0912xxxxxxx">
+      <button id="voiceSendOtp" type="button" class="btn btn-ghost">ارسال کد تأیید پیامکی</button>
+      <label for="voiceBuyerOtp">کد تأیید پیامکی</label>
+      <input id="voiceBuyerOtp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد ۶ رقمی" hidden>
+      <button id="voiceVerifyOtp" type="button" class="btn btn-ghost" hidden>تأیید شماره موبایل</button>
+      <p id="voiceOtpStatus" class="voice-sale-footnote" role="status" aria-live="polite"></p>
+      <label for="voiceWebsite" class="visually-hidden">این فیلد را خالی بگذارید</label>
+      <input id="voiceWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
+      <button type="submit" class="btn btn-primary">ثبت سفارش</button>
+      <p class="voice-sale-footnote">پس از تأیید شماره موبایل، سفارش با مبلغ ۲۰۰٬۰۰۰ تومان در سرور شینا ثبت می‌شود. رسید پرداخت را تا زمان اعلام روش امن ارسال، نزد خود نگه دار.</p>
+    </form>
+    <div class="voice-order-result" id="voiceOrderResult" role="status" aria-live="polite" hidden>
+      <strong>وضعیت سفارش</strong>
+      <p>کد سفارش: <b id="voiceOrderCode"></b></p>
+      <p id="voiceOrderSmsStatus" class="voice-sale-footnote">در حال بررسی وضعیت ثبت…</p>
     </div>
   </div>
   <div class="voice-sale-steps">
@@ -96,6 +112,117 @@
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
-document.querySelectorAll('[data-plan]').forEach(button=>button.addEventListener('click',()=>alert('خرید اشتراک '+button.dataset.plan+' هنوز فعال نیست. پس از تأیید زرین‌پال و اتصال امن سرور فعال می‌شود.')));
+// اتصال امن فروشگاه ایستا به API هسته شینا
+const SHINA_ORDER_API = "https://shina.tail968d27.ts.net";
+const makeRequestId = () => (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+let voiceOrderRequestId = makeRequestId();
+let voiceVerificationToken = "";
+let voiceVerifiedPhone = "";
+const voiceOrderForm = document.getElementById("voiceOrderForm");
+const sendOtpButton = document.getElementById("voiceSendOtp");
+const verifyOtpButton = document.getElementById("voiceVerifyOtp");
+const otpInput = document.getElementById("voiceBuyerOtp");
+const phoneInput = document.getElementById("voiceBuyerPhone");
+const statusNode = document.getElementById("voiceOtpStatus");
+const orderStatusNode = document.getElementById("voiceOrderSmsStatus");
+function setOtpStatus(message, bad=false) {
+  if (!statusNode) return;
+  statusNode.textContent = message;
+  statusNode.style.color = bad ? "#ffb2a8" : "#8ce8d1";
+}
+async function postStoreJson(path, body) {
+  const response = await fetch(SHINA_ORDER_API + path, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.detail || "درخواست انجام نشد؛ اتصال سرور شینا را بررسی کن.");
+  return payload;
+}
+phoneInput?.addEventListener("input", () => {
+  voiceVerificationToken = "";
+  voiceVerifiedPhone = "";
+  setOtpStatus("پس از تغییر شماره، باید دوباره آن را تأیید کنی.");
+});
+sendOtpButton?.addEventListener("click", async () => {
+  const phone = phoneInput.value.trim();
+  if (!phone) { setOtpStatus("ابتدا شماره موبایل را وارد کن.", true); return; }
+  sendOtpButton.disabled = true;
+  setOtpStatus("در حال ارسال کد تأیید…");
+  try {
+    await postStoreJson("/api/store/otp/send", {phone});
+    setOtpStatus("کد پیامکی ارسال شد. کد ۶ رقمی را وارد کن.");
+    otpInput.hidden = false;
+    verifyOtpButton.hidden = false;
+    otpInput.focus();
+  } catch (error) { setOtpStatus(error.message, true); }
+  finally { sendOtpButton.disabled = false; }
+});
+verifyOtpButton?.addEventListener("click", async () => {
+  const phone = phoneInput.value.trim();
+  const code = otpInput.value.trim();
+  if (!phone || !code) { setOtpStatus("شماره و کد ۶ رقمی را وارد کن.", true); return; }
+  verifyOtpButton.disabled = true;
+  setOtpStatus("در حال بررسی کد…");
+  try {
+    const result = await postStoreJson("/api/store/otp/verify", {phone, code});
+    voiceVerificationToken = result.verification_token;
+    voiceVerifiedPhone = phone;
+    setOtpStatus("شماره موبایل با موفقیت تأیید شد. اکنون سفارش را ثبت کن.");
+  } catch (error) {
+    voiceVerificationToken = "";
+    voiceVerifiedPhone = "";
+    setOtpStatus(error.message, true);
+  } finally { verifyOtpButton.disabled = false; }
+});
+voiceOrderForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const name = document.getElementById("voiceBuyerName").value.trim();
+  const phone = phoneInput.value.trim();
+  const website = document.getElementById("voiceWebsite").value;
+  if (!name || !phone) { setOtpStatus("نام و شماره موبایل را کامل وارد کن.", true); return; }
+  if (!voiceVerificationToken || voiceVerifiedPhone !== phone) {
+    setOtpStatus("برای ثبت سفارش ابتدا شماره موبایل را با کد پیامکی تأیید کن.", true);
+    return;
+  }
+  const submitButton = voiceOrderForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "در حال ثبت سفارش…";
+  try {
+    const result = await postStoreJson("/api/store/orders", {
+      name, phone, request_id: voiceOrderRequestId,
+      verification_token: voiceVerificationToken, website
+    });
+    document.getElementById("voiceOrderCode").textContent = result.order_code;
+    if (result.sms_status === "sent") {
+      orderStatusNode.textContent = "سفارش ثبت شد و پیامک اعلان به سرویس پیامک تحویل داده شد.";
+    } else if (result.sms_status === "not_configured") {
+      orderStatusNode.textContent = "سفارش در سرور ثبت و محفوظ شد؛ الگوی مستقل پیامک سفارش هنوز تنظیم نشده است.";
+    } else {
+      orderStatusNode.textContent = "سفارش ثبت و محفوظ شد، اما ارسال پیامک مدیر ناموفق بود. مدیر باید تنظیمات پیامک را بررسی کند.";
+    }
+    document.getElementById("voiceOrderResult").hidden = false;
+    voiceOrderRequestId = makeRequestId();
+    voiceVerificationToken = "";
+    voiceVerifiedPhone = "";
+    otpInput.value = "";
+    otpInput.hidden = true;
+    verifyOtpButton.hidden = true;
+    setOtpStatus("");
+    document.getElementById("voiceOrderResult").scrollIntoView({behavior:"smooth",block:"center"});
+  } catch (error) {
+    document.getElementById("voiceOrderResult").hidden = false;
+    document.getElementById("voiceOrderCode").textContent = "ثبت نشد";
+    orderStatusNode.textContent = error.message;
+    document.getElementById("voiceOrderResult").scrollIntoView({behavior:"smooth",block:"center"});
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "ثبت سفارش";
+  }
+});
+document.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () =>
+  alert('خرید اشتراک ' + button.dataset.plan + ' هنوز فعال نیست؛ پس از اتصال درگاه و تأیید سمت سرور فعال می‌شود.')
+));
 </script>
 </body></html>
