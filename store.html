@@ -67,11 +67,11 @@
       <h3 id="transferTitle">پرداخت کارت‌به‌کارت</h3>
       <p>پس از ثبت سفارش، مبلغ دقیق را فقط به کارت رسمی شینا واریز کن. سفارش پس از بررسی دستی مدیر تأیید می‌شود.</p>
       <div class="transfer-grid">
-        <div class="transfer-field"><small>شماره کارت مقصد</small><strong id="storeCardNumber" dir="ltr">6037&nbsp;9975&nbsp;9049&nbsp;0935</strong></div>
-        <div class="transfer-field"><small>نام صاحب کارت</small><strong>یحیی طاهری</strong></div>
+        <div class="transfer-field"><small>شماره کارت مقصد</small><strong id="storeCardNumber" dir="ltr">در انتظار تأیید تنظیمات سرور</strong></div>
+        <div class="transfer-field"><small>نام صاحب کارت</small><strong id="storeCardHolder">پس از تأیید سرور نمایش داده می‌شود</strong></div>
       </div>
-      <button class="transfer-copy" id="copyStoreCard" type="button">کپی شماره کارت</button>
-      <div class="transfer-caution">شماره کارت اعلام‌شده از نظر رقم کنترلی (Luhn) معتبر است؛ این بررسی، مالکیت یا فعال‌بودن حساب را از بانک استعلام نمی‌کند. پیش از هر واریز، نام صاحب کارت را در اپ بانکی کنترل کن و فقط در صورت تطبیق کامل پرداخت کن.</div>
+      <button class="transfer-copy" id="copyStoreCard" type="button" disabled>شماره کارت هنوز فعال نیست</button>
+      <div class="transfer-caution" id="storeCardNotice">تا زمانی که شماره کارت و نام صاحب حساب در تنظیمات امن سرور ثبت و بررسی نشده‌اند، هیچ وجهی واریز نکن. بررسی رقم کنترلی کارت، مالکیت یا فعال‌بودن حساب را از بانک استعلام نمی‌کند.</div>
       <div class="transfer-steps">
         <div><b>۱.</b><span>ابتدا سفارش خود را با شماره موبایل تأییدشده ثبت کن.</span></div>
         <div><b>۲.</b><span>پس از اعلام شماره کارت تأییدشده، دقیقاً مبلغ درج‌شده را واریز کن.</span></div>
@@ -99,6 +99,12 @@
       <p>کد سفارش: <b id="voiceOrderCode"></b></p>
       <p id="voiceOrderSmsStatus" class="voice-sale-footnote">در حال بررسی وضعیت ثبت…</p>
     </div>
+    <form id="storePaymentReferenceForm" class="voice-order-form" hidden>
+      <label for="storePaymentReference">شماره پیگیری یا شناسه تراکنش بانکی</label>
+      <input id="storePaymentReference" name="payment_reference" maxlength="80" autocomplete="off" placeholder="شماره پیگیری درج‌شده در رسید">
+      <button type="submit" class="btn btn-ghost">ثبت شماره پیگیری برای بررسی مدیر</button>
+      <p id="storePaymentReferenceStatus" class="voice-sale-footnote" role="status" aria-live="polite">ثبت شماره پیگیری به معنی تأیید پرداخت نیست.</p>
+    </form>
   </div>
   <div class="voice-sale-steps">
     <div><b>۱</b><span>ثبت مشخصات و دریافت کد سفارش</span></div>
@@ -130,10 +136,32 @@
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>فروشگاه رسمی محصولات شینا</p><span class="copyright">© <span id="year"></span> SHINA</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+let storeCardNumberValue = "";
 const copyStoreCardButton = document.getElementById("copyStoreCard");
-copyStoreCardButton?.addEventListener("click", async () => {
+async function loadStorePaymentInfo() {
+  const numberNode = document.getElementById("storeCardNumber");
+  const holderNode = document.getElementById("storeCardHolder");
+  const noticeNode = document.getElementById("storeCardNotice");
   try {
-    await navigator.clipboard.writeText("6037997590490935");
+    const response = await fetch(SHINA_ORDER_API + "/api/store/payment-info", {cache:"no-store"});
+    const info = await response.json();
+    if (!response.ok || !info.configured) throw new Error(info.message || "تنظیمات پرداخت هنوز آماده نیست.");
+    storeCardNumberValue = String(info.card_number || "").replace(/\D/g, "");
+    numberNode.textContent = storeCardNumberValue.replace(/(\d{4})(?=\d)/g, "$1 ");
+    holderNode.textContent = info.card_holder;
+    copyStoreCardButton.disabled = false;
+    copyStoreCardButton.textContent = "کپی شماره کارت";
+    noticeNode.textContent = "پیش از واریز، نام صاحب کارت را در اپ بانکی تطبیق بده. نمایش کارت به معنی استعلام بانکی یا تأیید مالکیت نیست.";
+  } catch (error) {
+    numberNode.textContent = "در انتظار تأیید تنظیمات سرور";
+    holderNode.textContent = "نمایش داده نمی‌شود";
+    noticeNode.textContent = error.message + " تا آن زمان وجهی واریز نکن.";
+  }
+}
+copyStoreCardButton?.addEventListener("click", async () => {
+  if (!storeCardNumberValue) return;
+  try {
+    await navigator.clipboard.writeText(storeCardNumberValue);
     copyStoreCardButton.textContent = "شماره کارت کپی شد";
   } catch {
     copyStoreCardButton.textContent = "کپی خودکار ممکن نیست؛ شماره را دستی انتخاب کن";
@@ -143,10 +171,12 @@ copyStoreCardButton?.addEventListener("click", async () => {
 
 // اتصال امن فروشگاه ایستا به API هسته شینا
 const SHINA_ORDER_API = "https://shina.tail968d27.ts.net";
+loadStorePaymentInfo();
 const makeRequestId = () => (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
 let voiceOrderRequestId = makeRequestId();
 let voiceVerificationToken = "";
 let voiceVerifiedPhone = "";
+let voiceOrderAccessToken = "";
 const voiceOrderForm = document.getElementById("voiceOrderForm");
 const sendOtpButton = document.getElementById("voiceSendOtp");
 const verifyOtpButton = document.getElementById("voiceVerifyOtp");
@@ -224,6 +254,7 @@ voiceOrderForm?.addEventListener("submit", async event => {
       verification_token: voiceVerificationToken, website
     });
     document.getElementById("voiceOrderCode").textContent = result.order_code;
+    voiceOrderAccessToken = result.order_access_token || "";
     if (result.sms_status === "sent") {
       orderStatusNode.textContent = "سفارش ثبت شد و پیامک اعلان به سرویس پیامک تحویل داده شد.";
     } else if (result.sms_status === "not_configured") {
@@ -232,6 +263,7 @@ voiceOrderForm?.addEventListener("submit", async event => {
       orderStatusNode.textContent = "سفارش ثبت و محفوظ شد، اما ارسال پیامک مدیر ناموفق بود. مدیر باید تنظیمات پیامک را بررسی کند.";
     }
     document.getElementById("voiceOrderResult").hidden = false;
+    document.getElementById("storePaymentReferenceForm").hidden = !voiceOrderAccessToken;
     voiceOrderRequestId = makeRequestId();
     voiceVerificationToken = "";
     voiceVerifiedPhone = "";
@@ -249,6 +281,30 @@ voiceOrderForm?.addEventListener("submit", async event => {
     submitButton.disabled = false;
     submitButton.textContent = "ثبت سفارش";
   }
+});
+document.getElementById("storePaymentReferenceForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = document.getElementById("storePaymentReferenceStatus");
+  const reference = document.getElementById("storePaymentReference").value.trim();
+  if (!voiceOrderAccessToken || !reference) {
+    status.textContent = "ابتدا سفارش معتبر و شماره پیگیری را وارد کن.";
+    return;
+  }
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+  status.textContent = "در حال ثبت شماره پیگیری…";
+  try {
+    const orderCode = document.getElementById("voiceOrderCode").textContent;
+    const result = await postStoreJson("/api/store/orders/" + encodeURIComponent(orderCode) + "/payment-reference", {
+      order_access_token: voiceOrderAccessToken,
+      payment_reference: reference
+    });
+    status.textContent = result.message || "شماره پیگیری ثبت شد و در انتظار بررسی مدیر است.";
+    voiceOrderAccessToken = "";
+    document.getElementById("storePaymentReference").disabled = true;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally { button.disabled = false; }
 });
 document.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () =>
   alert('خرید اشتراک ' + button.dataset.plan + ' هنوز فعال نیست؛ پس از اتصال درگاه و تأیید سمت سرور فعال می‌شود.')
