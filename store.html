@@ -30,6 +30,14 @@
 .voice-sale-card{padding:22px;border:1px solid #345778;border-radius:20px;background:#081426b8;box-shadow:0 15px 35px #0003}.voice-sale-top{display:flex;justify-content:space-between;align-items:center;color:#c5d5ec;font-size:11px}.voice-sale-chip{font-size:9px;color:#6be0c6;border:1px solid #36c7a355;padding:5px 9px;border-radius:20px}.voice-sale-price{font-size:34px;font-weight:900;color:#70e1d0;margin:13px 0}.voice-sale-price small{font-size:12px;color:#9aacc7}.voice-sale-divider{height:1px;background:#ffffff16;margin:16px 0}.voice-sale-label{font-size:11px;font-weight:800;margin-bottom:12px}.voice-sale-bank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #2c4565;border-radius:13px;background:#111f33}.voice-sale-bank small{display:block;color:#8098b9;font-size:9px;margin-bottom:8px}.voice-sale-bank strong{font-family:monospace;font-size:16px;letter-spacing:.5px;color:#f0f7ff;white-space:nowrap}.copy-card{border:1px solid #3c7390;background:#14314a;color:#a9eaf0;border-radius:9px;padding:9px 10px;font:inherit;font-size:9px;cursor:pointer;white-space:nowrap}.voice-sale-warning{font-size:10px;line-height:1.9;color:#ffcf91;background:#a86b1b18;border:1px solid #a86b1b55;padding:10px 12px;border-radius:10px;margin:12px 0 17px}.voice-order-form{display:grid;gap:9px}.voice-order-form label{font-size:10px;color:#b8c9df;margin-top:3px}.voice-order-form input{width:100%;min-height:44px;border:1px solid #304762;border-radius:10px;background:#0b1728;color:#f3f7ff;padding:0 12px;font:inherit;font-size:12px;outline:none}.voice-order-form input:focus{border-color:#53cbd9;box-shadow:0 0 0 3px #53cbd91b}.voice-order-form .btn{width:100%;border:0;cursor:pointer;margin-top:8px}.voice-sale-footnote{font-size:9px;line-height:1.9;color:#8198b7;margin:2px 0}.voice-order-result{margin-top:16px;padding:15px;border:1px solid #36c7a355;border-radius:13px;background:#0e332e55}.voice-order-result strong{color:#7be4cb;font-size:12px}.voice-order-result p{font-size:10px;line-height:1.9;color:#b4c8da}.voice-order-result .btn{width:100%;margin-top:8px}.voice-sale-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.voice-sale-steps div{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff08;color:#b6c8df;font-size:10px;line-height:1.8}.voice-sale-steps b{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:9px;background:#1a5265;color:#7ce6e6}.voice-sale-disclaimer{grid-column:1/-1;color:#8499b8;font-size:9px;line-height:2;margin:0}
 @media(max-width:760px){.voice-sale{grid-template-columns:1fr;margin-bottom:45px;padding:20px 15px;gap:20px}.voice-sale-steps{grid-template-columns:1fr 1fr}.voice-sale-bank{align-items:flex-start;flex-direction:column}.voice-sale-bank strong{font-size:15px}.voice-sale-steps div{font-size:9px}}
 
+
+/* Card-to-card payment panel */
+.transfer-panel{margin:16px 0;padding:17px;border:1px solid #34718a;border-radius:16px;background:linear-gradient(145deg,#102b40,#0b192c)}
+.transfer-panel h3{margin:0 0 8px;font-size:14px;color:#eaf8ff}.transfer-panel>p{margin:0 0 13px;color:#9eb8d2;font-size:10px;line-height:2}
+.transfer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.transfer-field{padding:12px;border:1px solid #294763;border-radius:12px;background:#0a1728;min-width:0}.transfer-field small{display:block;color:#86a0bd;font-size:9px;margin-bottom:7px}.transfer-field strong{display:block;color:#edf8ff;font-size:13px;overflow-wrap:anywhere}.transfer-copy{margin-top:12px;width:100%;padding:11px;border:1px solid #386b86;border-radius:10px;background:#14344c;color:#a8e9f1;font:inherit;font-size:10px;cursor:pointer}.transfer-copy:disabled{opacity:.55;cursor:not-allowed}.transfer-caution{margin-top:12px;padding:11px;border-radius:10px;background:#9c64151a;border:1px solid #b17a3155;color:#ffd69a;font-size:10px;line-height:2}
+.transfer-steps{display:grid;gap:8px;margin-top:13px}.transfer-steps div{display:flex;gap:9px;align-items:flex-start;color:#b5c8dc;font-size:10px;line-height:1.9}.transfer-steps b{color:#71dfd5}
+@media(max-width:760px){.transfer-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -55,11 +63,22 @@
     <div class="voice-sale-price">۲۰۰٬۰۰۰ <small>تومان</small></div>
     <div class="voice-sale-divider"></div>
     <div class="voice-sale-label">واریز کارت‌به‌کارت</div>
-    <div class="voice-sale-bank">
-      <div><small>شماره کارت مقصد</small><strong>در انتظار تأیید شماره کارت</strong></div>
-      <span class="copy-card">تا تأیید نهایی نمایش داده نمی‌شود</span>
+    <div class="transfer-panel" aria-labelledby="transferTitle">
+      <h3 id="transferTitle">پرداخت کارت‌به‌کارت</h3>
+      <p>پس از ثبت سفارش، مبلغ دقیق را فقط به کارت رسمی شینا واریز کن. سفارش پس از بررسی دستی مدیر تأیید می‌شود.</p>
+      <div class="transfer-grid">
+        <div class="transfer-field"><small>شماره کارت مقصد</small><strong id="storeCardNumber" dir="ltr">در انتظار تأیید تنظیمات سرور</strong></div>
+        <div class="transfer-field"><small>نام صاحب کارت</small><strong id="storeCardHolder">پس از تأیید سرور نمایش داده می‌شود</strong></div>
+      </div>
+      <button class="transfer-copy" id="copyStoreCard" type="button" disabled>شماره کارت هنوز فعال نیست</button>
+      <div class="transfer-caution" id="storeCardNotice">تا زمانی که شماره کارت و نام صاحب حساب در تنظیمات امن سرور ثبت و بررسی نشده‌اند، هیچ وجهی واریز نکن. بررسی رقم کنترلی کارت، مالکیت یا فعال‌بودن حساب را از بانک استعلام نمی‌کند.</div>
+      <div class="transfer-steps">
+        <div><b>۱.</b><span>ابتدا سفارش خود را با شماره موبایل تأییدشده ثبت کن.</span></div>
+        <div><b>۲.</b><span>پس از اعلام شماره کارت تأییدشده، دقیقاً مبلغ درج‌شده را واریز کن.</span></div>
+        <div><b>۳.</b><span>شماره پیگیری و رسید را برای بررسی ارائه بده.</span></div>
+        <div><b>۴.</b><span>پس از تأیید دستی پرداخت، وضعیت سفارش و دسترسی محصول فعال می‌شود.</span></div>
+      </div>
     </div>
-    <p class="voice-sale-warning">شماره کارت اعلام‌شده در بررسی اولیه، با الگوریتم کنترل صحت متداول کارت‌های بانکی تطبیق نداشت. برای جلوگیری از واریز اشتباه، فعلاً آن را منتشر نکرده‌ایم. شماره صحیح و نام صاحب حساب باید پیش از دریافت وجه تأیید شوند.</p>
     <form id="voiceOrderForm" class="voice-order-form" novalidate>
       <label for="voiceBuyerName">نام و نام خانوادگی</label>
       <input id="voiceBuyerName" name="name" autocomplete="name" maxlength="70" required placeholder="نام خریدار">
@@ -73,13 +92,19 @@
       <label for="voiceWebsite" class="visually-hidden">این فیلد را خالی بگذارید</label>
       <input id="voiceWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
       <button type="submit" class="btn btn-primary">ثبت سفارش</button>
-      <p class="voice-sale-footnote">پس از تأیید شماره موبایل، سفارش با مبلغ ۲۰۰٬۰۰۰ تومان در سرور شینا ثبت می‌شود. رسید پرداخت را تا زمان اعلام روش امن ارسال، نزد خود نگه دار.</p>
+      <p class="voice-sale-footnote">پس از تأیید شماره موبایل، سفارش با مبلغ ۲۰۰٬۰۰۰ تومان در سرور شینا ثبت می‌شود. تا زمان تأیید شماره کارت و فعال‌شدن ثبت رسید، وجهی واریز نکن.</p>
     </form>
     <div class="voice-order-result" id="voiceOrderResult" role="status" aria-live="polite" hidden>
       <strong>وضعیت سفارش</strong>
       <p>کد سفارش: <b id="voiceOrderCode"></b></p>
       <p id="voiceOrderSmsStatus" class="voice-sale-footnote">در حال بررسی وضعیت ثبت…</p>
     </div>
+    <form id="storePaymentReferenceForm" class="voice-order-form" hidden>
+      <label for="storePaymentReference">شماره پیگیری یا شناسه تراکنش بانکی</label>
+      <input id="storePaymentReference" name="payment_reference" maxlength="80" autocomplete="off" placeholder="شماره پیگیری درج‌شده در رسید">
+      <button type="submit" class="btn btn-ghost">ثبت شماره پیگیری برای بررسی مدیر</button>
+      <p id="storePaymentReferenceStatus" class="voice-sale-footnote" role="status" aria-live="polite">ثبت شماره پیگیری به معنی تأیید پرداخت نیست.</p>
+    </form>
   </div>
   <div class="voice-sale-steps">
     <div><b>۱</b><span>ثبت مشخصات و دریافت کد سفارش</span></div>
@@ -87,7 +112,7 @@
     <div><b>۳</b><span>بررسی دستی پرداخت توسط مدیر</span></div>
     <div><b>۴</b><span>ارسال لینک دانلود پس از تأیید</span></div>
   </div>
-  <p class="voice-sale-disclaimer">این فروش آزمایشی روی سایت ایستا اجرا می‌شود. شماره کارت و فرم سفارش در سایت نمایش داده می‌شوند، اما سایت به بانک متصل نیست و تراکنش یا رسید را خودکار تأیید نمی‌کند. تا زمان تأیید مدیر، هیچ لینک دانلودی فعال نخواهد شد.</p>
+  <p class="voice-sale-disclaimer">پرداخت کارت‌به‌کارت به‌صورت دستی بررسی می‌شود؛ سایت به بانک متصل نیست و واریز را خودکار تأیید نمی‌کند. شماره کارت و نام صاحب حساب تا زمان تأیید نهایی نمایش داده نمی‌شوند. لینک دانلود فقط پس از تأیید مدیر صادر خواهد شد.</p>
 </section>
 
 <section id="plans"><div class="section-heading"><div class="eyebrow" style="justify-content:center"><i></i> انتخاب پلن</div><h2>طرح‌های <span>اشتراک شینا</span></h2><p>قیمت‌های فعلی پلن‌ها به تومان درج شده‌اند؛ مدت اعتبار و جزئیات نهایی پیش از فعال‌سازی فروش اعلام می‌شوند.</p></div>
@@ -111,13 +136,47 @@
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>فروشگاه رسمی محصولات شینا</p><span class="copyright">© <span id="year"></span> SHINA</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+let storeCardNumberValue = "";
+const copyStoreCardButton = document.getElementById("copyStoreCard");
+async function loadStorePaymentInfo() {
+  const numberNode = document.getElementById("storeCardNumber");
+  const holderNode = document.getElementById("storeCardHolder");
+  const noticeNode = document.getElementById("storeCardNotice");
+  try {
+    const response = await fetch(SHINA_ORDER_API + "/api/store/payment-info", {cache:"no-store"});
+    const info = await response.json();
+    if (!response.ok || !info.configured) throw new Error(info.message || "تنظیمات پرداخت هنوز آماده نیست.");
+    storeCardNumberValue = String(info.card_number || "").replace(/\D/g, "");
+    numberNode.textContent = storeCardNumberValue.replace(/(\d{4})(?=\d)/g, "$1 ");
+    holderNode.textContent = info.card_holder;
+    copyStoreCardButton.disabled = false;
+    copyStoreCardButton.textContent = "کپی شماره کارت";
+    noticeNode.textContent = "پیش از واریز، نام صاحب کارت را در اپ بانکی تطبیق بده. نمایش کارت به معنی استعلام بانکی یا تأیید مالکیت نیست.";
+  } catch (error) {
+    numberNode.textContent = "در انتظار تأیید تنظیمات سرور";
+    holderNode.textContent = "نمایش داده نمی‌شود";
+    noticeNode.textContent = error.message + " تا آن زمان وجهی واریز نکن.";
+  }
+}
+copyStoreCardButton?.addEventListener("click", async () => {
+  if (!storeCardNumberValue) return;
+  try {
+    await navigator.clipboard.writeText(storeCardNumberValue);
+    copyStoreCardButton.textContent = "شماره کارت کپی شد";
+  } catch {
+    copyStoreCardButton.textContent = "کپی خودکار ممکن نیست؛ شماره را دستی انتخاب کن";
+  }
+});
+
 
 // اتصال امن فروشگاه ایستا به API هسته شینا
 const SHINA_ORDER_API = "https://shina.tail968d27.ts.net";
+loadStorePaymentInfo();
 const makeRequestId = () => (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
 let voiceOrderRequestId = makeRequestId();
 let voiceVerificationToken = "";
 let voiceVerifiedPhone = "";
+let voiceOrderAccessToken = "";
 const voiceOrderForm = document.getElementById("voiceOrderForm");
 const sendOtpButton = document.getElementById("voiceSendOtp");
 const verifyOtpButton = document.getElementById("voiceVerifyOtp");
@@ -195,6 +254,7 @@ voiceOrderForm?.addEventListener("submit", async event => {
       verification_token: voiceVerificationToken, website
     });
     document.getElementById("voiceOrderCode").textContent = result.order_code;
+    voiceOrderAccessToken = result.order_access_token || "";
     if (result.sms_status === "sent") {
       orderStatusNode.textContent = "سفارش ثبت شد و پیامک اعلان به سرویس پیامک تحویل داده شد.";
     } else if (result.sms_status === "not_configured") {
@@ -203,6 +263,7 @@ voiceOrderForm?.addEventListener("submit", async event => {
       orderStatusNode.textContent = "سفارش ثبت و محفوظ شد، اما ارسال پیامک مدیر ناموفق بود. مدیر باید تنظیمات پیامک را بررسی کند.";
     }
     document.getElementById("voiceOrderResult").hidden = false;
+    document.getElementById("storePaymentReferenceForm").hidden = !voiceOrderAccessToken;
     voiceOrderRequestId = makeRequestId();
     voiceVerificationToken = "";
     voiceVerifiedPhone = "";
@@ -220,6 +281,30 @@ voiceOrderForm?.addEventListener("submit", async event => {
     submitButton.disabled = false;
     submitButton.textContent = "ثبت سفارش";
   }
+});
+document.getElementById("storePaymentReferenceForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = document.getElementById("storePaymentReferenceStatus");
+  const reference = document.getElementById("storePaymentReference").value.trim();
+  if (!voiceOrderAccessToken || !reference) {
+    status.textContent = "ابتدا سفارش معتبر و شماره پیگیری را وارد کن.";
+    return;
+  }
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+  status.textContent = "در حال ثبت شماره پیگیری…";
+  try {
+    const orderCode = document.getElementById("voiceOrderCode").textContent;
+    const result = await postStoreJson("/api/store/orders/" + encodeURIComponent(orderCode) + "/payment-reference", {
+      order_access_token: voiceOrderAccessToken,
+      payment_reference: reference
+    });
+    status.textContent = result.message || "شماره پیگیری ثبت شد و در انتظار بررسی مدیر است.";
+    voiceOrderAccessToken = "";
+    document.getElementById("storePaymentReference").disabled = true;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally { button.disabled = false; }
 });
 document.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () =>
   alert('خرید اشتراک ' + button.dataset.plan + ' هنوز فعال نیست؛ پس از اتصال درگاه و تأیید سمت سرور فعال می‌شود.')
