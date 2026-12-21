@@ -67,11 +67,11 @@
       <h3 id="transferTitle">پرداخت کارت‌به‌کارت</h3>
       <p>پس از ثبت سفارش، مبلغ دقیق را فقط به کارت رسمی شینا واریز کن. سفارش پس از بررسی دستی مدیر تأیید می‌شود.</p>
       <div class="transfer-grid">
-        <div class="transfer-field"><small>شماره کارت مقصد</small><strong>در انتظار تأیید اطلاعات بانکی</strong></div>
-        <div class="transfer-field"><small>نام صاحب کارت</small><strong>در انتظار تأیید هویت صاحب حساب</strong></div>
+        <div class="transfer-field"><small>شماره کارت مقصد</small><strong id="storeCardNumber" dir="ltr">6037&nbsp;9975&nbsp;9049&nbsp;0935</strong></div>
+        <div class="transfer-field"><small>نام صاحب کارت</small><strong>یحیی طاهری</strong></div>
       </div>
-      <button class="transfer-copy" type="button" disabled>کپی شماره کارت پس از تأیید فعال می‌شود</button>
-      <div class="transfer-caution">برای جلوگیری از واریز اشتباه، شماره کارت قبلی تا زمان تأیید مجدد منتشر نمی‌شود. فعلاً هیچ مبلغی واریز نکن.</div>
+      <button class="transfer-copy" id="copyStoreCard" type="button">کپی شماره کارت</button>
+      <div class="transfer-caution">شماره کارت اعلام‌شده از نظر رقم کنترلی (Luhn) معتبر است؛ این بررسی، مالکیت یا فعال‌بودن حساب را از بانک استعلام نمی‌کند. پیش از هر واریز، نام صاحب کارت را در اپ بانکی کنترل کن و فقط در صورت تطبیق کامل پرداخت کن.</div>
       <div class="transfer-steps">
         <div><b>۱.</b><span>ابتدا سفارش خود را با شماره موبایل تأییدشده ثبت کن.</span></div>
         <div><b>۲.</b><span>پس از اعلام شماره کارت تأییدشده، دقیقاً مبلغ درج‌شده را واریز کن.</span></div>
@@ -130,6 +130,16 @@
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>فروشگاه رسمی محصولات شینا</p><span class="copyright">© <span id="year"></span> SHINA</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+const copyStoreCardButton = document.getElementById("copyStoreCard");
+copyStoreCardButton?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("6037997590490935");
+    copyStoreCardButton.textContent = "شماره کارت کپی شد";
+  } catch {
+    copyStoreCardButton.textContent = "کپی خودکار ممکن نیست؛ شماره را دستی انتخاب کن";
+  }
+});
+
 
 // اتصال امن فروشگاه ایستا به API هسته شینا
 const SHINA_ORDER_API = "https://shina.tail968d27.ts.net";
