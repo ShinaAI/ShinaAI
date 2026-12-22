@@ -165,3 +165,14 @@
 .cover-zoom{position:absolute;bottom:18px;left:18px;padding:9px 13px;border-radius:11px;background:#071426df;border:1px solid #55d8ed80;color:#e9faff;font-size:10px;backdrop-filter:blur(12px)}
 .cover-zoom b{color:#52e0ed;margin-right:8px}
 @media(max-width:760px){.voice-studio{grid-template-columns:1fr;margin-top:18px;margin-bottom:45px;padding:25px 19px;gap:25px}.voice-studio-copy{text-align:right}.voice-studio-copy h2{font-size:27px}.voice-studio-cover{width:min(100%,340px);grid-row:1}.voice-studio-actions{justify-content:flex-start}.voice-studio-cover img{aspect-ratio:1/1.03}}
+
+
+/* REAL SHINA APP PREVIEW IN THE HERO */
+.hero-app-frame{position:relative;z-index:2;width:min(310px,72%);padding:9px;border:1px solid #55dff0a8;border-radius:30px;background:linear-gradient(145deg,#1a3452,#091526);box-shadow:0 28px 80px #000b,0 0 48px #20c9e044;transform:rotate(-2deg);animation:heroAppFloat 5s ease-in-out infinite}
+.hero-app-frame:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff16;border-radius:25px;pointer-events:none;z-index:2}
+.shina-hero-app{display:block;width:100%;height:auto;max-height:535px;object-fit:contain;border-radius:21px;background:#081321}
+.hero-app-label{display:block;text-align:center;padding:10px 4px 3px;color:#bceefa;font-size:10px;letter-spacing:.1px}
+.hero-visual-new .hero-float-top{top:70px;right:-8px}.hero-visual-new .hero-float-bottom{bottom:65px;left:-8px}
+@keyframes heroAppFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@media(max-width:900px){.hero-app-frame{width:min(280px,70%)}.shina-hero-app{max-height:465px}}
+@media(max-width:650px){.hero-visual-new{height:490px}.hero-app-frame{width:min(245px,68%)}.shina-hero-app{max-height:405px}.hero-visual-new .hero-float-top{top:30px;right:0}.hero-visual-new .hero-float-bottom{bottom:30px;left:0}}
