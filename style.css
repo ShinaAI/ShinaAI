@@ -176,3 +176,23 @@
 @keyframes heroAppFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
 @media(max-width:900px){.hero-app-frame{width:min(280px,70%)}.shina-hero-app{max-height:465px}}
 @media(max-width:650px){.hero-visual-new{height:490px}.hero-app-frame{width:min(245px,68%)}.shina-hero-app{max-height:405px}.hero-visual-new .hero-float-top{top:30px;right:0}.hero-visual-new .hero-float-bottom{bottom:30px;left:0}}
+
+
+/* User-friendly onboarding and practical use cases */
+.shina-usecases{padding-top:75px;padding-bottom:82px}
+.usecase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.usecase-card{position:relative;min-height:235px;padding:24px 21px;border:1px solid #293f5d;border-radius:18px;background:linear-gradient(145deg,#101f35,#0b1526);overflow:hidden;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.usecase-card:hover{transform:translateY(-4px);border-color:#477ba7;background:linear-gradient(145deg,#142944,#0d192c)}
+.usecase-number{position:absolute;top:24px;left:20px;color:#607b9e;font-size:8px;letter-spacing:1px}
+.usecase-icon{width:39px;height:39px;display:grid;place-items:center;margin-bottom:20px;border-radius:12px;background:#163653;color:#6edcf0;font-size:19px}
+.usecase-card h3{margin:0 0 10px;font-size:14px}
+.usecase-card p{min-height:64px;margin:0;color:#a4b7d0;font-size:11px;line-height:2.1}
+.usecase-card small{display:block;margin-top:12px;color:#6ed5e5;font-size:9px}
+.usecase-footer{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:18px;padding:22px 25px;border:1px solid #31516d;border-radius:17px;background:linear-gradient(110deg,#102740,#111b31)}
+.usecase-footer b{font-size:13px}
+.usecase-footer p{margin:6px 0 0;color:#91a7c3;font-size:10px;line-height:1.9}
+.usecase-footer .btn{flex-shrink:0}
+.usecase-note{max-width:900px;margin:16px auto 0;color:#758eaf;font-size:9px;line-height:2.1;text-align:center}
+.footer-contact{font-size:10px;color:#72d7e9}
+@media(max-width:900px){.usecase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shina-usecases{padding-top:55px;padding-bottom:60px}.usecase-grid{grid-template-columns:1fr}.usecase-card{min-height:unset}.usecase-card p{min-height:unset}.usecase-footer{align-items:stretch;flex-direction:column;padding:19px}.usecase-footer .btn{width:100%}}
