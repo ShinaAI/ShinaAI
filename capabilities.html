@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="با قابلیت‌های دستیار هوشمند فارسی شینا آشنا شو: گفتگو، نوشتن، یادگیری، فرمان صوتی، کمک به کارهای گوشی و برنامه‌های آینده. وضعیت هر قابلیت شفاف مشخص شده است.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://shinaai.github.io/ShinaAI/capabilities.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="Shina AI">
+  <meta property="og:title" content="شینا چه کارهایی انجام می‌دهد؟ | قابلیت‌های Shina AI">
+  <meta property="og:description" content="قابلیت‌های دستیار فارسی شینا و تفاوت امکانات موجود، نسخه آزمایشی و برنامه‌های آینده را بشناس.">
+  <meta property="og:url" content="https://shinaai.github.io/ShinaAI/capabilities.html">
+  <title>شینا چه کارهایی انجام می‌دهد؟ | قابلیت‌های Shina AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cap-shell{width:min(1120px,calc(100% - 36px));margin:auto;padding:54px 0 90px}
+    .cap-hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,58px);border:1px solid #31577d;border-radius:26px;background:radial-gradient(circle at 85% 5%,#1d6b9850,transparent 35%),linear-gradient(125deg,#10233b,#101a32 58%,#1b1a3a);box-shadow:0 22px 65px #0005}
+    .cap-hero h1{font-size:clamp(31px,5vw,53px);line-height:1.55;margin:17px 0}
+    .cap-hero h1 span{background:linear-gradient(90deg,#64dafa,#7d9dff 55%,#b38aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .cap-hero p{max-width:760px;color:#a3b8d2;font-size:13px;line-height:2.35}
+    .cap-hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+    .cap-legend{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0 10px}
+    .cap-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #2e4a68;border-radius:30px;background:#0d192b;color:#b8cce4;font-size:9px;white-space:nowrap}
+    .cap-status i{width:7px;height:7px;border-radius:50%;background:#76dff1}
+    .cap-status.experimental i{background:#ffca82}
+    .cap-status.roadmap i{background:#b49aff}
+    .cap-section{padding:65px 0 5px}
+    .cap-heading{text-align:center;margin-bottom:28px}
+    .cap-heading h2{font-size:clamp(22px,3vw,31px);margin:13px 0 7px}
+    .cap-heading h2 span{color:#71dff0}
+    .cap-heading p{color:#879dbb;font-size:11px;line-height:2}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .cap-card{position:relative;min-height:250px;padding:23px;border:1px solid #293f5d;border-radius:19px;background:linear-gradient(145deg,#101f35,#0b1526);transition:transform .2s ease,border-color .2s ease}
+    .cap-card:hover{transform:translateY(-3px);border-color:#477ba7}
+    .cap-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:18px;border-radius:13px;background:#163653;color:#76e0f0;font-size:20px}
+    .cap-card h3{margin:0 0 10px;font-size:15px}
+    .cap-card p{color:#9db1cb;font-size:11px;line-height:2.25;margin:0 0 15px}
+    .cap-card .cap-status{margin-top:5px}
+    .cap-examples{margin:15px 0 0;padding:13px 14px;border-right:2px solid #50cde0;border-radius:9px;background:#13243a;color:#c5dcef;font-size:10px;line-height:2.1}
+    .cap-platform{margin-top:16px;padding:22px;border:1px solid #2d4967;border-radius:18px;background:#0d192b}
+    .cap-platform h3{font-size:15px;margin:0 0 10px}
+    .cap-platform p{font-size:11px;line-height:2.2;color:#9eb3ce;margin:0}
+    .cap-warning{margin-top:25px;padding:19px 21px;border:1px solid #705733;border-radius:15px;background:#2c2417;color:#e8c996;font-size:11px;line-height:2.25}
+    .cap-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+    .cap-flow div{padding:15px;border:1px solid #293f5d;border-radius:13px;background:#101e33}
+    .cap-flow b{display:block;color:#70dce9;font-size:11px;margin-bottom:6px}
+    .cap-flow span{color:#a1b5ce;font-size:10px;line-height:1.9}
+    .cap-faq{max-width:850px;margin:55px auto 0}
+    .cap-faq details{border:1px solid #263b58;background:#0d182a;border-radius:13px;margin:10px 0;padding:0 17px}
+    .cap-faq summary{cursor:pointer;padding:15px 0;font-size:12px;font-weight:700}
+    .cap-faq details p{font-size:11px;line-height:2.2;color:#91a5c2;padding-bottom:12px}
+    .cap-end{text-align:center;margin-top:40px;padding:28px;border:1px solid #31516d;border-radius:19px;background:linear-gradient(110deg,#102740,#111b31)}
+    .cap-end h2{font-size:20px;margin:0 0 9px}
+    .cap-end p{font-size:11px;line-height:2.1;color:#9cb1ca;margin:0 auto 17px;max-width:650px}
+    @media(max-width:850px){.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:580px){.cap-shell{padding-top:35px}.cap-grid{grid-template-columns:1fr}.cap-card{min-height:unset}.cap-flow{grid-template-columns:1fr 1fr}.cap-section{padding-top:48px}.cap-hero{padding:25px 20px}}
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="صفحه اصلی شینا"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">صفحه اصلی</a>
+      <a href="guide.html">راهنمای شروع</a>
+      <a href="store.html">فروشگاه</a>
+    </nav>
+    <a class="header-cta" href="mailto:support@shinaai.ir">ارتباط با شینا <span>↙</span></a>
+  </header>
+
+  <main class="cap-shell">
+    <div class="guide-top"><a href="index.html">صفحه اصلی</a><span>←</span><span>قابلیت‌های شینا</span></div>
+    <section class="cap-hero">
+      <div class="eyebrow"><i></i> آشنایی با دستیار هوشمند فارسی</div>
+      <h1>شینا فقط برای جواب دادن نیست؛<br><span>برای کمک‌کردن طراحی می‌شود.</span></h1>
+      <p>شینا در مسیر تبدیل‌شدن به یک دستیار فارسی است که درخواستت را می‌فهمد، برای انجام آن راه‌حل پیشنهاد می‌دهد و در نسخه‌های پشتیبانی‌شده به انجام بعضی کارهای دستگاه کمک می‌کند. در این صفحه قابلیت‌های تجربه فعلی، امکانات آزمایشی و برنامه‌های آینده را جداگانه می‌بینی.</p>
+      <div class="cap-hero-actions">
+        <a class="btn btn-primary" href="index.html#use-cases">دیدن نمونه درخواست‌ها <span>↗</span></a>
+        <a class="btn btn-ghost" href="guide.html">راهنمای استفاده <span>✦</span></a>
+      </div>
+      <div class="cap-legend">
+        <span class="cap-status"><i></i> تجربه فعلی و کاربردهای پایه</span>
+        <span class="cap-status experimental"><i></i> نسخه آزمایشی یا نیازمند آزمون</span>
+        <span class="cap-status roadmap"><i></i> در برنامه توسعه</span>
+      </div>
+    </section>
+
+    <section class="cap-section">
+      <div class="cap-heading">
+        <div class="eyebrow" style="justify-content:center"><i></i> کمک در کارهای روزمره</div>
+        <h2>با شینا چه کارهایی <span>می‌توانی انجام بدهی؟</span></h2>
+        <p>این‌ها کاربردهای اصلی تجربه گفتگومحور شینا هستند؛ نتیجه هر درخواست به اطلاعات ورودی و سرویس فعال بستگی دارد.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card">
+          <div class="cap-icon">✧</div><h3>پرسیدن و یادگرفتن</h3>
+          <p>موضوعات دشوار را ساده‌تر بفهم، سؤال‌های پی‌درپی بپرس و برای یادگیری قدم‌به‌قدم راهنمایی بگیر.</p>
+          <div class="cap-examples">«این موضوع را ساده توضیح بده و با دو مثال یادم بده.»</div>
+          <span class="cap-status"><i></i> کاربرد پایه گفتگو</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">✎</div><h3>نوشتن و بهترکردن متن</h3>
+          <p>برای نوشتن پیام، نامه، توضیح محصول و محتوای فارسی کمک بگیر؛ متن را خلاصه، بازنویسی یا مرتب کن.</p>
+          <div class="cap-examples">«این متن را محترمانه‌تر کن، ولی لحن صمیمی‌اش را نگه دار.»</div>
+          <span class="cap-status"><i></i> کاربرد پایه گفتگو</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">◇</div><h3>ایده‌پردازی و حل مسئله</h3>
+          <p>برای شروع یک پروژه، پیدا کردن راه‌حل، مقایسه گزینه‌ها و تبدیل یک فکر خام به برنامه عملی کمک بگیر.</p>
+          <div class="cap-examples">«سه راه کم‌هزینه برای معرفی محصولم پیشنهاد بده.»</div>
+          <span class="cap-status"><i></i> کاربرد پایه گفتگو</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">▤</div><h3>خلاصه‌سازی و ترجمه</h3>
+          <p>متن‌های طولانی را به نکات کلیدی تبدیل کن، مفهوم نوشته‌ها را بفهم و ترجمه‌ای متناسب با مخاطب بگیر.</p>
+          <div class="cap-examples">«این متن را در پنج نکته خلاصه و اصطلاحات دشوارش را توضیح بده.»</div>
+          <span class="cap-status"><i></i> کاربرد پایه گفتگو</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">◷</div><h3>برنامه‌ریزی شخصی</h3>
+          <p>کارها را اولویت‌بندی کن، هدف بزرگ را به قدم‌های کوچک‌تر تبدیل کن و برنامه‌ای متناسب با زمانت بساز.</p>
+          <div class="cap-examples">«برای این هفته سه اولویت اصلی و زمان استراحت پیشنهاد بده.»</div>
+          <span class="cap-status"><i></i> کمک گفتگومحور</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">♫</div><h3>صدا و گفتار فارسی</h3>
+          <p>در محصولات صوتی شینا، ضبط صدا و تبدیل گفتار به متن فارسی از کاربردهای هدف‌گذاری‌شده‌اند؛ وضعیت ارائه هر نسخه در فروشگاه اعلام می‌شود.</p>
+          <div class="cap-examples">«صدای ضبط‌شده را به متن مرتب و قابل ویرایش تبدیل کن.»</div>
+          <span class="cap-status experimental"><i></i> محصول جداگانه / فروش آزمایشی</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="cap-section">
+      <div class="cap-heading">
+        <div class="eyebrow" style="justify-content:center"><i></i> دستیار صوتی و گوشی</div>
+        <h2>وقتی حرف می‌زنی، شینا <span>می‌تواند کمک کند.</span></h2>
+        <p>در پیاده‌سازی اندروید، بخشی از این مسیر فنی وجود دارد؛ عملکرد نهایی باید روی گوشی‌های مختلف آزمایش شود.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card">
+          <div class="cap-icon">🎙</div><h3>گفتگوی صوتی فارسی</h3>
+          <p>به‌جای تایپ، درخواستت را بیان کن و پاسخ را با صدای پشتیبانی‌شده بشنو. کیفیت تشخیص و صدا به دستگاه و سرویس در دسترس بستگی دارد.</p>
+          <span class="cap-status experimental"><i></i> پیاده‌سازی موجود؛ نیازمند آزمون</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">⌕</div><h3>پیدا کردن مخاطب</h3>
+          <p>برای فرمان‌هایی مانند «به شایان زنگ بزن» می‌توان مخاطب را جست‌وجو کرد. اگر چند مخاطب مشابه باشند، شینا باید برای انتخاب درست سؤال کند.</p>
+          <span class="cap-status experimental"><i></i> نسخه اندروید آزمایشی</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">☎</div><h3>کمک به برقراری تماس</h3>
+          <p>شینا می‌تواند شماره‌گیر گوشی را با شماره مخاطب باز کند تا خودت تماس را بررسی و برقرار کنی؛ تماس بدون اجازه تو انجام نمی‌شود.</p>
+          <span class="cap-status experimental"><i></i> بازکردن شماره‌گیر در اندروید</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">✉</div><h3>آماده‌کردن پیامک</h3>
+          <p>گیرنده و متن پیام را در برنامه پیامک گوشی آماده می‌کند. اگر متن را نگفته باشی، ابتدا باید آن را از تو بپرسد؛ ارسال نهایی با تأیید خودت است.</p>
+          <span class="cap-status experimental"><i></i> آماده‌سازی پیامک در اندروید</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">⌖</div><h3>بازکردن مسیر و نقشه</h3>
+          <p>در مسیر توسعه اندروید، مقصد می‌تواند به برنامه نقشه یا مسیریابی سازگار فرستاده شود تا مسیر را روی گوشی ببینی.</p>
+          <span class="cap-status experimental"><i></i> وابسته به برنامه نقشه نصب‌شده</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">◉</div><h3>شنیدن با کلمه بیدارباش</h3>
+          <p>هدف این است که هنگام فعال‌بودن حالت شنیدن، با گفتن «شینا» یا «هی شینا» گفتگو را شروع کنی؛ شنیدن پس‌زمینه به محدودیت‌های اندروید و مجوزها بستگی دارد.</p>
+          <span class="cap-status experimental"><i></i> در حال آزمایش</span>
+        </article>
+      </div>
+      <div class="cap-warning">نکته مهم: قابلیت‌های تماس، پیامک، مخاطبان و نقشه مربوط به نسخه اندروید و مجوزهای دستگاه هستند. وب‌سایت در مرورگر عادی دسترسی آزاد به مخاطبان، تماس یا پیامک گوشی ندارد. اقدامات حساس باید با اطلاع و تأیید کاربر انجام شوند.</div>
+    </section>
+
+    <section class="cap-section">
+      <div class="cap-heading">
+        <div class="eyebrow" style="justify-content:center"><i></i> مسیر توسعه شینا</div>
+        <h2>شینا در ادامه <span>چه چیزهایی یاد می‌گیرد؟</span></h2>
+        <p>این بخش‌ها ایده‌ها و هدف‌های توسعه هستند؛ تا زمان اعلام رسمی، قابلیت آماده و فعال محسوب نمی‌شوند.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card">
+          <div class="cap-icon">♥</div><h3>حافظه شخصی با اجازه کاربر</h3>
+          <p>ترجیحات، شیوه پاسخ‌گویی و اطلاعاتی را که خودت اجازه می‌دهی نگه دارد تا لازم نباشد هر بار همه چیز را از ابتدا توضیح بدهی.</p>
+          <span class="cap-status roadmap"><i></i> برنامه توسعه</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">◎</div><h3>عامل اجرایی چندمرحله‌ای</h3>
+          <p>درخواست بزرگ را به چند مرحله تبدیل کند، اطلاعات ناقص را بپرسد، قبل از اقدام حساس تأیید بگیرد و نتیجه واقعی هر مرحله را گزارش کند.</p>
+          <span class="cap-status roadmap"><i></i> برنامه توسعه Shina 3.0</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">⌕</div><h3>جست‌وجوی وب با منابع</h3>
+          <p>برای پرسش‌های وابسته به اطلاعات روز، در وب جست‌وجو کند و لینک منابع را کنار پاسخ نشان دهد؛ کیفیت و دسترسی منابع باید بررسی شود.</p>
+          <span class="cap-status roadmap"><i></i> در حال تکمیل و ارزیابی</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">♫</div><h3>دستیار موسیقی</h3>
+          <p>آهنگ را پیدا کند و در برنامه مجاز یا فایل‌های محلیِ در دسترس پخش کند؛ کنترل پخش به مجوز و اتصال سرویس بستگی دارد.</p>
+          <span class="cap-status roadmap"><i></i> برنامه توسعه</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">▦</div><h3>یادآوری و پیگیری کارها</h3>
+          <p>یادآوری‌ها و کارهای روزانه را مدیریت کند و در زمان مناسب درباره کارهای نیمه‌تمام پیگیری انجام دهد.</p>
+          <span class="cap-status roadmap"><i></i> برنامه توسعه</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon">⇄</div><h3>تجربه پیوسته در وب و اندروید</h3>
+          <p>گفتگو و تنظیمات مجاز را میان دستگاه‌ها هماهنگ کند تا کاربر تجربه‌ای منسجم در وب و گوشی داشته باشد.</p>
+          <span class="cap-status roadmap"><i></i> هدف معماری مشترک</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="cap-section">
+      <div class="cap-heading">
+        <div class="eyebrow" style="justify-content:center"><i></i> روش کار امن</div>
+        <h2>از درخواست تا نتیجه، <span>با کنترل تو</span></h2>
+        <p>شینا باید قبل از اعلام موفقیت، نتیجه واقعی اقدام را بررسی کند.</p>
+      </div>
+      <div class="cap-flow">
+        <div><b>۱. فهم درخواست</b><span>خواسته‌ات را به زبان طبیعی بیان می‌کنی.</span></div>
+        <div><b>۲. روشن‌کردن جزئیات</b><span>اگر نام، متن یا مقصدی ناقص باشد، شینا می‌پرسد.</span></div>
+        <div><b>۳. تأیید و اجرا</b><span>برای اقدام حساس، تأیید تو لازم است.</span></div>
+        <div><b>۴. گزارش نتیجه</b><span>فقط نتیجه‌ای اعلام می‌شود که دستگاه یا سرویس تأیید کرده باشد.</span></div>
+      </div>
+    </section>
+
+    <section class="cap-faq">
+      <div class="cap-heading"><div class="eyebrow" style="justify-content:center"><i></i> پرسش‌های رایج</div><h2>چند نکته <span>قبل از شروع</span></h2></div>
+      <details><summary>آیا همه این قابلیت‌ها همین حالا فعال‌اند؟</summary><p>خیر. این صفحه وضعیت هر قابلیت را مشخص می‌کند. بعضی کاربردها مربوط به گفتگو هستند، بعضی در نسخه اندروید پیاده‌سازی یا آزمایش شده‌اند و بخشی هم در برنامه توسعه قرار دارند.</p></details>
+      <details><summary>آیا شینا بدون اینترنت هم کار می‌کند؟</summary><p>آفلاین‌بودن تشخیص گفتار، تبدیل متن به صدا و پاسخ‌گویی هوشمند سه موضوع جدا هستند. پشتیبانی فارسی آفلاین باید روی دستگاه بررسی و منابع لازم نصب و آزمایش شوند؛ نباید بدون آزمون قول مکالمه هوشمند کاملاً آفلاین داد.</p></details>
+      <details><summary>آیا شینا می‌تواند بدون اجازه من تماس بگیرد یا پیامک بفرستد؟</summary><p>هدف طراحی این نیست. شینا باید اقدام را برایت آماده کند و قبل از کار حساس تأیید بگیرد؛ ارسال نهایی پیامک و برقراری تماس باید تحت کنترل خودت باشد.</p></details>
+      <details><summary>چطور از وضعیت انتشار باخبر شوم؟</summary><p>اطلاعیه‌های نسخه‌ها و محصولات در صفحه اصلی و فروشگاه شینا منتشر می‌شوند. تا زمان درج لینک رسمی، فایل نصب را از منابع ناشناس دریافت نکن.</p></details>
+    </section>
+
+    <section class="cap-end">
+      <h2>آماده‌ای شینا را بهتر بشناسی؟</h2>
+      <p>از نمونه درخواست‌ها شروع کن، راهنمای استفاده را بخوان و برای دیدن محصولات و وضعیت انتشار به فروشگاه سر بزن.</p>
+      <div class="cap-hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="index.html#use-cases">نمونه کاربردها</a>
+        <a class="btn btn-ghost" href="store.html">فروشگاه شینا</a>
+        <a class="btn btn-ghost" href="mailto:support@shinaai.ir">ارسال بازخورد</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>شینا؛ همراه هوشمند فارسی تو.</p><span class="copyright">© <span id="year"></span> SHINA. همه حقوق محفوظ است.</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
