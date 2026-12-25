@@ -36,8 +36,9 @@
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
 <header class="site-header">
 <a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a>
-<nav class="nav" style="display:flex"><a href="index.html">صفحه اصلی</a><a href="guide.html">راهنمای شروع</a><a href="#voice-test-sale">محصول گفتار</a><a href="#plans">اشتراک‌ها</a><a href="#account">پنل مشتریان</a><a href="#faq">راهنما</a></nav>
-<a class="header-cta" href="#voice-test-sale">خرید آزمایشی <span>↙</span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+<nav class="nav" id="nav"><a href="index.html">صفحه اصلی</a><a href="guide.html">راهنمای شروع</a><a href="#voice-test-sale">محصول گفتار</a><a href="#plans">اشتراک‌ها</a><a href="#account">پنل مشتریان</a><a href="#faq">راهنما</a></nav>
+<a class="header-cta" href="#voice-test-sale">ثبت درخواست <span>↙</span></a>
 </header>
 <main class="shop-wrap">
 <section class="shop-hero"><div class="eyebrow" style="justify-content:center"><i></i> فروشگاه رسمی محصولات شینا</div><h1>محصول مناسب خودت را <span>انتخاب کن</span></h1><p>ابتدا درخواستت را ثبت کن؛ مدیر شینا آن را بررسی می‌کند و در صورت تأیید، روش پرداخت رسمی را اعلام خواهد کرد. تا پیش از دریافت اطلاعات پرداخت از مسیر رسمی، هیچ وجهی واریز نکن. دسترسی محصول فقط پس از تأیید پرداخت ارائه می‌شود.</p>
@@ -54,7 +55,7 @@
     <div class="voice-sale-top"><span>قیمت تست محصول</span><span class="voice-sale-chip">فروش آزمایشی</span></div>
     <div class="voice-sale-price">۲۰۰٬۰۰۰ <small>تومان</small></div>
     <div class="voice-sale-divider"></div>
-    <div class="voice-sale-label">واریز کارت‌به‌کارت</div>
+    <div class="voice-sale-label">روش پرداخت پس از تأیید</div>
     <div class="voice-sale-bank">
       <div><small>اطلاعات پرداخت</small><strong>پس از بررسی مدیر اعلام می‌شود</strong></div>
       <span class="copy-card">مرحله بعد از تأیید درخواست</span>
@@ -72,7 +73,7 @@
       <p id="voiceOtpStatus" class="voice-sale-footnote" role="status" aria-live="polite"></p>
       <label for="voiceWebsite" class="visually-hidden">این فیلد را خالی بگذارید</label>
       <input id="voiceWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
-      <button type="submit" class="btn btn-primary">ثبت سفارش</button>
+      <button type="submit" class="btn btn-primary">ثبت درخواست خرید</button>
       <p class="voice-sale-footnote">پس از تأیید شماره موبایل، درخواست خرید با مبلغ ۲۰۰٬۰۰۰ تومان در سرور شینا ثبت می‌شود. این مرحله پرداخت نیست؛ پس از بررسی مدیر، راهنمای پرداخت برایت ارسال خواهد شد.</p>
     </form>
     <div class="voice-order-result" id="voiceOrderResult" role="status" aria-live="polite" hidden>
@@ -111,6 +112,10 @@
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>فروشگاه رسمی محصولات شینا</p><span class="copyright">© <span id="year"></span> SHINA</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+const menuToggle=document.getElementById('menuToggle');
+const nav=document.getElementById('nav');
+menuToggle?.addEventListener('click',()=>nav.classList.toggle('open'));
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
 // اتصال امن فروشگاه ایستا به API هسته شینا
 const SHINA_ORDER_API = "https://shina.tail968d27.ts.net";
@@ -196,11 +201,11 @@ voiceOrderForm?.addEventListener("submit", async event => {
     });
     document.getElementById("voiceOrderCode").textContent = result.order_code;
     if (result.sms_status === "sent") {
-      orderStatusNode.textContent = "سفارش ثبت شد و پیامک اعلان به سرویس پیامک تحویل داده شد.";
+      orderStatusNode.textContent = "درخواست ثبت شد و پیامک اعلان به سرویس پیامک تحویل داده شد.";
     } else if (result.sms_status === "not_configured") {
-      orderStatusNode.textContent = "سفارش در سرور ثبت و محفوظ شد؛ الگوی مستقل پیامک سفارش هنوز تنظیم نشده است.";
+      orderStatusNode.textContent = "درخواست در سرور ثبت و محفوظ شد؛ الگوی مستقل پیامک سفارش هنوز تنظیم نشده است.";
     } else {
-      orderStatusNode.textContent = "سفارش ثبت و محفوظ شد، اما ارسال پیامک مدیر ناموفق بود. مدیر باید تنظیمات پیامک را بررسی کند.";
+      orderStatusNode.textContent = "درخواست ثبت و محفوظ شد، اما ارسال پیامک مدیر ناموفق بود. مدیر باید تنظیمات پیامک را بررسی کند.";
     }
     document.getElementById("voiceOrderResult").hidden = false;
     voiceOrderRequestId = makeRequestId();
@@ -218,7 +223,7 @@ voiceOrderForm?.addEventListener("submit", async event => {
     document.getElementById("voiceOrderResult").scrollIntoView({behavior:"smooth",block:"center"});
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "ثبت سفارش";
+    submitButton.textContent = "ثبت درخواست خرید";
   }
 });
 document.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () =>
