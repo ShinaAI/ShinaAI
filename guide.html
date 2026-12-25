@@ -48,7 +48,8 @@
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="صفحه اصلی شینا"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a>
-    <nav class="nav" style="display:flex">
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+    <nav class="nav" id="nav">
       <a href="index.html">صفحه اصلی</a>
       <a href="index.html#use-cases">کاربردها</a>
       <a href="store.html">فروشگاه</a>
@@ -113,6 +114,6 @@
     </section>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>شینا؛ همراه هوشمند فارسی تو.</p><span class="copyright">© <span id="year"></span> SHINA. همه حقوق محفوظ است.</span></div></footer>
-  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+  <script src="script.js"></script>
 </body>
 </html>
