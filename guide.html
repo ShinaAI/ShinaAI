@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="راهنمای کاربردی استفاده از دستیار هوشمند فارسی: چگونه سؤال دقیق بپرسیم، متن بنویسیم، یاد بگیریم و پاسخ‌های هوش مصنوعی را ارزیابی کنیم.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://shinaai.github.io/ShinaAI/guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="Shina AI">
+  <meta property="og:title" content="راهنمای استفاده بهتر از دستیار هوشمند فارسی | شینا">
+  <meta property="og:description" content="با چند روش ساده، درخواست‌های روشن‌تر بنویس و پاسخ‌های مفیدتری از دستیار هوشمند بگیر.">
+  <meta property="og:url" content="https://shinaai.github.io/ShinaAI/guide.html">
+  <title>راهنمای استفاده بهتر از دستیار هوشمند فارسی | شینا AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide-shell{width:min(900px,calc(100% - 36px));margin:0 auto;padding:58px 0 90px}
+    .guide-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:30px;color:#80dff0;font-size:11px}
+    .guide-top a{color:#abc8e5}
+    .guide-title{font-size:clamp(30px,5vw,48px);line-height:1.55;margin:10px 0 16px;font-weight:900}
+    .guide-title span{background:linear-gradient(90deg,#64dafa,#7d9dff 55%,#b38aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .guide-lead{max-width:760px;color:#9eb2ce;font-size:14px;line-height:2.3;margin:0 0 28px}
+    .guide-meta{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 32px}
+    .guide-meta span{padding:7px 11px;border:1px solid #294462;border-radius:30px;background:#0d192b;color:#9db6d2;font-size:9px}
+    .guide-article{padding:clamp(22px,4vw,40px);border:1px solid #293f5d;border-radius:22px;background:linear-gradient(145deg,#101e33,#0a1425)}
+    .guide-article h2{font-size:21px;margin:30px 0 10px;color:#e8f4ff}
+    .guide-article h2:first-child{margin-top:0}
+    .guide-article h3{font-size:15px;margin:21px 0 7px;color:#b9eaf4}
+    .guide-article p,.guide-article li{color:#a5b8d0;font-size:12px;line-height:2.35}
+    .guide-article ul{padding-right:21px}
+    .prompt-example{margin:12px 0;padding:14px 17px;border-right:3px solid #4bc9dc;border-radius:10px;background:#13243a;color:#d9ecfb;font-size:12px;line-height:2.2}
+    .guide-callout{margin:24px 0;padding:17px 19px;border:1px solid #345879;border-radius:14px;background:#102640;color:#a9c5df;font-size:11px;line-height:2.2}
+    .guide-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}
+    .guide-faq{margin-top:35px}
+    .guide-faq details{border:1px solid #263b58;background:#0d182a;border-radius:13px;margin:10px 0;padding:0 17px}
+    .guide-faq summary{cursor:pointer;padding:15px 0;font-size:12px;font-weight:700}
+    .guide-faq details p{font-size:11px;line-height:2.2;color:#91a5c2;padding-bottom:12px}
+    @media(max-width:600px){.guide-shell{padding-top:38px}.guide-article h2{font-size:18px}.guide-lead{font-size:12px}}
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="صفحه اصلی شینا"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">صفحه اصلی</a>
+      <a href="index.html#use-cases">کاربردها</a>
+      <a href="store.html">فروشگاه</a>
+    </nav>
+    <a class="header-cta" href="mailto:support@shinaai.ir">ارتباط با شینا <span>↙</span></a>
+  </header>
+  <main class="guide-shell">
+    <div class="guide-top"><a href="index.html">صفحه اصلی</a><span>←</span><span>راهنمای شروع</span></div>
+    <div class="eyebrow"><i></i> راهنمای رایگان و کاربردی</div>
+    <h1 class="guide-title">چطور از یک دستیار هوشمند فارسی <span>پاسخ بهتری بگیریم؟</span></h1>
+    <p class="guide-lead">کیفیت پاسخ فقط به مدل هوش مصنوعی وابسته نیست؛ روشن‌بودن درخواست، توضیح زمینه و مشخص‌کردن شکل خروجی هم اهمیت زیادی دارد. این راهنما چند روش ساده را با نمونه‌های قابل استفاده نشان می‌دهد.</p>
+    <div class="guide-meta"><span>راهنمای شروع</span><span>مناسب کاربران تازه‌کار</span><span>نمونه درخواست فارسی</span></div>
+
+    <article class="guide-article">
+      <h2>۱. به‌جای یک کلمه، هدف خودت را توضیح بده</h2>
+      <p>درخواست کوتاه همیشه بد نیست، اما وقتی موضوع پیچیده است بهتر است بگویی چه می‌خواهی و پاسخ قرار است به چه دردی بخورد.</p>
+      <h3>درخواست مبهم</h3>
+      <div class="prompt-example">«درباره بازاریابی توضیح بده.»</div>
+      <h3>درخواست دقیق‌تر</h3>
+      <div class="prompt-example">«من یک فروشگاه کوچک آنلاین دارم. سه روش کم‌هزینه برای معرفی محصولاتم پیشنهاد بده و برای هر روش یک مثال بنویس.»</div>
+
+      <h2>۲. زمینه و محدودیت‌ها را مشخص کن</h2>
+      <p>اطلاعاتی مثل مخاطب، زمان، بودجه، سطح دانش و لحن موردنظر کمک می‌کنند پاسخ قابل اجرا‌تر شود. لازم نیست اطلاعات شخصی یا محرمانه را وارد کنی؛ فقط زمینه‌ای را بگو که برای حل مسئله لازم است.</p>
+      <div class="prompt-example">«این متن برای مشتریانی است که اولین بار از ما خرید می‌کنند. لحن محترمانه و دوستانه باشد و بیشتر از ۱۲۰ کلمه نشود.»</div>
+
+      <h2>۳. شکل خروجی را از ابتدا تعیین کن</h2>
+      <p>بگو پاسخ را به شکل فهرست، جدول، مراحل اجرایی، متن آماده یا توضیح ساده می‌خواهی. این کار باعث می‌شود خروجی به نیاز واقعی تو نزدیک‌تر باشد.</p>
+      <div class="prompt-example">«پاسخ را در پنج مرحله شماره‌گذاری‌شده بنویس. برای هر مرحله یک اقدام مشخص و یک خط توضیح اضافه کن.»</div>
+
+      <h2>۴. از دستیار بخواه سؤال تکمیلی بپرسد</h2>
+      <p>وقتی درخواستت چند برداشت ممکن دارد، از دستیار بخواه قبل از نتیجه‌گیری، ابهام مهم را مشخص کند.</p>
+      <div class="prompt-example">«اگر برای پاسخ دقیق به اطلاعات بیشتری نیاز داری، فقط مهم‌ترین سؤال را اول از من بپرس.»</div>
+
+      <h2>۵. پاسخ اول را نسخه نهایی فرض نکن</h2>
+      <p>می‌توانی از دستیار بخواهی پاسخ را کوتاه‌تر، ساده‌تر، رسمی‌تر یا متناسب با شرایط تازه بازنویسی کند. اصلاح مرحله‌ای معمولاً از تلاش برای نوشتن یک درخواست بسیار طولانی آسان‌تر است.</p>
+      <div class="prompt-example">«این پاسخ خوب است؛ حالا آن را ساده‌تر کن، مثال واقعی اضافه کن و بخش‌های تکراری را حذف کن.»</div>
+
+      <h2>۶. اطلاعات مهم را بررسی کن</h2>
+      <p>هوش مصنوعی ممکن است اشتباه کند یا اطلاعات قدیمی ارائه دهد. برای تصمیم‌های مالی، پزشکی، حقوقی و موضوعات حساس، پاسخ را با منابع معتبر و متخصص مربوط بررسی کن. رمز عبور، کلید API، اطلاعات بانکی یا اسناد محرمانه را در گفت‌وگو وارد نکن.</p>
+
+      <h2>۷. چند درخواست آماده برای شروع</h2>
+      <ul>
+        <li>«این موضوع را برای یک فرد مبتدی، ساده و با دو مثال توضیح بده.»</li>
+        <li>«این متن را از نظر وضوح و نگارش بهتر کن، اما معنی آن را تغییر نده.»</li>
+        <li>«برای انجام این کار یک برنامه مرحله‌ای با اولویت‌بندی بساز.»</li>
+        <li>«سه راه‌حل پیشنهاد بده و مزایا و محدودیت هرکدام را مقایسه کن.»</li>
+        <li>«این متن طولانی را در پنج نکته اصلی خلاصه کن.»</li>
+      </ul>
+
+      <div class="guide-callout"><b>یادآوری درباره وضعیت شینا:</b> این صفحه یک راهنمای عمومی برای نوشتن درخواست‌های بهتر است. نسخه عمومی APK شینا هنوز در بخش دانلود منتشر نشده و قابلیت‌هایی مانند شنیدن پیوسته و اجرای فرمان‌های گوشی تا زمان اعلام رسمی، در حال توسعه و آزمایش هستند. وضعیت هر محصول را از <a href="store.html">فروشگاه شینا</a> و صفحه اصلی پیگیری کن.</div>
+      <div class="guide-cta">
+        <a class="btn btn-primary" href="index.html#use-cases">دیدن نمونه کاربردها <span>↗</span></a>
+        <a class="btn btn-ghost" href="store.html">مشاهده محصولات شینا</a>
+      </div>
+    </article>
+
+    <section class="guide-faq">
+      <div class="section-heading"><div class="eyebrow" style="justify-content:center"><i></i> چند پاسخ کوتاه</div><h2>پرسش‌های <span>راهنما</span></h2></div>
+      <details><summary>آیا باید درخواست‌ها را خیلی طولانی بنویسم؟</summary><p>خیر. هدف، روشن‌بودن درخواست است. یک یا دو جمله دقیق معمولاً از یک توضیح طولانی و نامرتب بهتر است.</p></details>
+      <details><summary>آیا می‌توانم از هوش مصنوعی بخواهم متنم را اصلاح کند؟</summary><p>بله؛ نوع اصلاح، مخاطب و لحن موردنظر را مشخص کن و بگو کدام بخش‌های متن باید بدون تغییر بمانند.</p></details>
+      <details><summary>آیا پاسخ هوش مصنوعی همیشه درست است؟</summary><p>خیر. اطلاعات مهم و به‌ویژه اطلاعات حساس یا زمان‌دار را باید با منابع معتبر بررسی کنی.</p></details>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">ش</span><span class="brand-copy"><b>SHINA</b><small>AI COMPANION</small></span></a><p>شینا؛ همراه هوشمند فارسی تو.</p><span class="copyright">© <span id="year"></span> SHINA. همه حقوق محفوظ است.</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
