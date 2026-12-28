@@ -16,8 +16,9 @@ if(apkButton){
 }
 
 
-// Contact form: prepare a message in the visitor's email application.
-// GitHub Pages is static, so this form does not claim to send/store messages itself.
+
+/* Dedicated contact page: prepare the completed message for the visitor's email app.
+   GitHub Pages is static; the visitor confirms sending in their own email application. */
 const contactForm=document.getElementById("contactForm");
 if(contactForm){
   contactForm.addEventListener("submit",(event)=>{
@@ -29,9 +30,9 @@ if(contactForm){
     const topic=String(data.get("topic")||"").trim();
     const message=String(data.get("message")||"").trim();
     const subject=encodeURIComponent("پیام از سایت شینا: "+topic);
-    const body=encodeURIComponent("نام: "+name+"\nایمیل پاسخ: "+replyTo+"\nموضوع: "+topic+"\n\nمتن پیام:\n"+message);
+    const body=encodeURIComponent("نام: "+name+"\nایمیل پاسخ: "+replyTo+"\nشماره تماس: "+String(data.get("phone")||"ثبت نشده")+"\nموضوع: "+topic+"\n\nمتن پیام:\n"+message);
     const status=document.getElementById("contactFormStatus");
-    if(status) status.textContent="برنامه ایمیل شما در حال باز شدن است؛ لطفاً پیام آماده‌شده را بررسی و ارسال کنید.";
+    if(status) status.textContent="برنامه ایمیل شما باز می‌شود؛ پیام را بررسی کنید و سپس ارسال را بزنید.";
     window.location.href="mailto:yahyataheri@outlook.com?subject="+subject+"&body="+body;
   });
 }
